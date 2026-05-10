@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding of Bagus & Vanny</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+
+    <style>
+        :root {
+            --dark: #0a192f;
+            --light-gold: #c5a059;
+            --bright-gold: #d4af37;
+            --cream: #fcf8f2;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+            --font-cursive: 'Great Vibes', cursive;
+            --font-accent: 'Cinzel', serif;
+            --font-main: 'Montserrat', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        /* Basic Setup */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        section {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .container { max-width: 1100px; width: 100%; z-index: 5; text-align: center; }
+
+        /* Welcome Overlay */
+        #opening-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(rgba(10, 25, 47, 0.9), rgba(10, 25, 47, 0.9)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80') center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .gate-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 150px 150px 20px 20px;
+            border: 1px solid var(--light-gold);
+            color: white;
+        }
+
+        .btn-open {
+            background: var(--light-gold);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-family: var(--font-accent);
+            cursor: pointer;
+            transition: 0.5s;
+            margin-top: 30px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-open:hover { background: white; color: var(--dark); transform: scale(1.05); }
+
+        /* Countdown Style */
+        .countdown-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .countdown-item {
+            background: white;
+            color: var(--dark);
+            width: 80px;
+            padding: 15px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--light-gold);
+        }
+
+        .countdown-item span { display: block; font-weight: 700; font-size: 1.5rem; }
+        .countdown-item small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Typography */
+        .title-names {
+            font-family: var(--font-cursive);
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            color: var(--light-gold);
+            margin: 10px 0;
+        }
+
+        .cinzel { font-family: var(--font-accent); letter-spacing: 5px; text-transform: uppercase; }
+
+        /* Couple Detail */
+        .couple-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .couple-info-box {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+
+        /* Our Moments - SQUARE Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1 / 1; /* Membuat Persegi Sempurna */
+            background-color: #ddd; /* Background sementara sebelum diisi foto */
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid var(--light-gold);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* Event Details */
+        .event-card {
+            background: white;
+            border: 1px solid var(--light-gold);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        /* Utility */
+        .hide-gate { transform: translateY(-100%); pointer-events: none; }
+        
+        @media (max-width: 600px) {
+    /* 1. Paksa jadi kolom (atas-bawah) hanya di HP */
+    .couple-container {
+        flex-direction: column; 
+        align-items: center;
+        gap: 15px;
+    }
+
+    /* 2. Pastikan kotak nama lebarnya pas di layar HP */
+    .couple-info-box {
+        width: 100%;
+        max-width: 100%;
+        padding: 30px 20px; /* Sedikit lebih kecil agar cantik di HP */
+    }
+
+    /* 3. Maksa simbol & berada di tengah di antara box 1 dan box 2 */
+    .couple-container div:nth-child(2) {
+        order: 2; /* Taruh di urutan kedua */
+        margin: 10px 0;
+        align-self: center;
+    }
+
+    /* 4. Pastikan box Vanny ada di paling bawah */
+    .couple-info-box:last-child {
+        order: 3;
+    }
+
+    /* 5. Kecilkan ukuran font nama sedikit agar tidak pecah di HP */
+    .couple-info-box .title-names {
+        font-size: 2.2rem !important;
+    }
+
+    /* 6. Atur ukuran countdown agar pas */
+    .countdown-item { width: 65px; }
+    .countdown-item span { font-size: 1.2rem; }
+}
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="opening-gate">
+        <div class="gate-card" data-aos="zoom-in">
+            <p class="cinzel" style="font-size: 0.7rem;">The Wedding Celebration Of</p>
+            <h1 class="title-names" style="color: white; font-size: 4rem;">Bagus & Vanny</h1>
+            <div style="margin: 25px 0; border-top: 1px solid rgba(197,160,89,0.5); padding-top: 20px;">
+                <p style="font-size: 0.8rem;">Kepada Yth:</p>
+                <h2 id="guest-name" class="cinzel" style="color: var(--light-gold); margin-top: 10px;">Tamu Undangan</h2>
+            </div>
+            <button class="btn-open" onclick="startInvitation()">
+                <i class="fas fa-envelope-open-text" style="margin-right: 10px;"></i> BUKA UNDANGAN
+            </button>
+        </div>
+    </div>
+
+    <section id="hero">
+        <div class="container" data-aos="fade-up">
+            <p class="cinzel">We Are Getting Married</p>
+            <h1 class="title-names">Bagus & Vanny</h1>
+            <p class="cinzel" style="font-size: 1.2rem; color: var(--dark);">Sabtu, 13 Juni 2026</p>
+            
+            <div class="countdown-wrapper">
+                <div class="countdown-item">
+                    <span id="days">00</span>
+                    <small>Hari</small>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours">00</span>
+                    <small>Jam</small>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes">00</span>
+                    <small>Menit</small>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds">00</span>
+                    <small>Detik</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="couple">
+        <div class="container">
+            <div data-aos="fade-down">
+                <h2 class="cinzel" style="font-size: 1.8rem; margin-bottom: 20px;">Assalamu’alaikum Wr. Wb.</h2>
+                <p style="max-width: 700px; margin: 0 auto;">Atas izin Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami:</p>
+            </div>
+
+            <div class="couple-container">
+                <div class="couple-info-box" data-aos="fade-right">
+                    <h2 class="title-names" style="font-size: 2.8rem;">Bagus Setiawan</h2>
+                    <div style="font-size: 0.9rem; color: #666;">
+                        <p>Putra keempat dari:</p>
+                        <p><strong>Bpk. sukino</strong> & <strong>Ibu Surkayah</strong></p>
+                    </div>
+                </div>
+
+                <div style="align-self: center; font-size: 2rem; color: var(--light-gold); font-family: var(--font-cursive);">&</div>
+
+                <div class="couple-info-box" data-aos="fade-left">
+                    <h2 class="title-names" style="font-size: 2.8rem;">Vanny Febriani</h2>
+                    <div style="font-size: 0.9rem; color: #666;">
+                        <p>Putri pertama dari:</p>
+                        <p><strong>Alm Bpk. Handika</strong> & <strong>Ibu Karmilah</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="moments" style="background-color: var(--dark); color: white;">
+        <div class="container">
+            <h2 class="cinzel" style="color: var(--light-gold); font-size: 2.5rem;" data-aos="fade-up">Our Moments</h2>
+            <p data-aos="fade-up">Kebahagiaan yang Terabadikan</p>
+            
+            <div class="gallery-grid">
+    <a href="WhatsApp Image 2026-05-08 at 10.35.37 PM.jpeg" class="glightbox gallery-item" data-aos="zoom-in">
+        <img src="WhatsApp Image 2026-05-08 at 10.35.37 PM.jpeg" alt="Momen 1">
+    </a>
+
+    <a href="WhatsApp Image 2026-05-08 at 10.35.37 PM (1).jpeg" class="glightbox gallery-item" data-aos="zoom-in" data-aos-delay="100">
+        <img src="WhatsApp Image 2026-05-08 at 10.35.37 PM (1).jpeg" alt="Momen 2">
+    </a>
+
+    <a href="WhatsApp Image 2026-05-08 at 10.35.37 PM (2).jpeg" class="glightbox gallery-item" data-aos="zoom-in" data-aos-delay="200">
+        <img src="WhatsApp Image 2026-05-08 at 10.35.37 PM (2).jpeg" alt="Momen 3">
+    </a>
+
+    <a href="WhatsApp Image 2026-05-08 at 10.35.37 PM (3).jpeg" class="glightbox gallery-item" data-aos="zoom-in" data-aos-delay="300">
+        <img src="WhatsApp Image 2026-05-08 at 10.35.37 PM (3).jpeg" alt="Momen 4">
+    </a>
+
+    <a href="WhatsApp Image 2026-05-08 at 10.35.38 PM.jpeg" class="glightbox gallery-item" data-aos="zoom-in" data-aos-delay="400">
+        <img src="WhatsApp Image 2026-05-08 at 10.35.38 PM.jpeg" alt="Momen 5">
+    </a>
+</div>
+            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">(Klik foto untuk memperbesar)</p>
+        </div>
+    </section>
+
+    <section id="event">
+        <div class="container">
+            <div class="event-card" data-aos="flip-up">
+                <i class="fas fa-home" style="font-size: 2.5rem; color: var(--light-gold); margin-bottom: 20px;"></i>
+                <h2 class="cinzel">Informasi Acara</h2>
+                <p style="margin: 15px 0;">Bertempat di:</p>
+                <h3 style="font-size: 1.5rem;">Kediaman Mempelai Pria</h3>
+                <p>Jl. Beo No. 61, Sawah Lama, Ciputat, Tangerang Selatan</p>
+                
+                <hr style="margin: 30px auto; width: 50%; opacity: 0.3;">
+
+                <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h4 class="cinzel" style="color: var(--light-gold);">Akad Nikah</h4>
+                        <p><strong>08.00 - 10.00 WIB</strong></p>
+                    </div>
+                    <div>
+                        <h4 class="cinzel" style="color: var(--light-gold);">Resepsi</h4>
+                        <p><strong>12.00 WIB - Selesai</strong></p>
+                    </div>
+                </div>
+
+                <a href="https://maps.app.goo.gl/F4VGZXkyvRsXYtrZ7" target="_blank" class="btn-open">
+                    <i class="fas fa-map-marker-alt"></i> PENUNJUK LOKASI
+                </a>
+            </div>
+        </div>
+    </section>
+<section id="rsvp" class="py-5" style="background: #fdfbf8;">
+    <div class="container" style="max-width: 600px;">
+        <h2 class="text-center mb-4 cinzel" data-aos="fade-up">Buku Tamu</h2>
+        
+        <form id="rsvp-form" style="margin-top: 30px; text-align: left;" data-aos="fade-up">
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: bold; color: #8b7355;">Nama Lengkap</label>
+                <input type="text" id="guest-name-input" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" required>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: bold; color: #8b7355;">Konfirmasi Kehadiran</label>
+                <select id="attendance-status" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;">
+                    <option value="Hadir">Hadir</option>
+                    <option value="Berhalangan Hadir">Berhalangan Hadir</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: bold; color: #8b7355;">Ucapan / Doa</label>
+                <textarea id="guest-message" rows="4" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd;" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-open" style="width: 100%; cursor: pointer;">KIRIM UCAPAN</button>
+        </form>
+
+        <div id="display-messages" style="margin-top: 40px; text-align: left;">
+            <h3 class="cinzel" style="font-size: 1.2rem; border-bottom: 2px solid #8b7355; padding-bottom: 10px; color: #8b7355;">Ucapan & Doa</h3>
+            <div id="message-container" style="max-height: 400px; overflow-y: auto; padding-top: 15px;">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Logika Interaksi Buku Tamu
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('guest-name-input').value;
+            const status = document.getElementById('attendance-status').value;
+            const pesan = document.getElementById('guest-message').value;
+
+            const htmlPesan = `
+                <div style="background: #fff; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <strong style="color: #8b7355; font-size: 1rem;">${nama}</strong>
+                        <span style="font-size: 0.7rem; padding: 3px 10px; border-radius: 20px; background: ${status === 'Hadir' ? '#e6f4ea' : '#feeaee'}; color: ${status === 'Hadir' ? '#1e7e34' : '#d93025'}; font-weight: bold;">
+                            ${status}
+                        </span>
+                    </div>
+                    <p style="font-size: 0.9rem; margin: 0; color: #555; line-height: 1.5;">${pesan}</p>
+                </div>
+            `;
+
+            document.getElementById('message-container').insertAdjacentHTML('afterbegin', htmlPesan);
+            this.reset();
+            alert('Alhamdulillah, ucapan Anda telah terkirim!');
+        });
+    </script>
+</section>
+
+        <div id="display-messages" style="margin-top: 40px; text-align: left;">
+            <h3 class="cinzel" style="font-size: 1.2rem; border-bottom: 1px solid #ddd; padding-bottom: 10px;">Ucapan & Doa</h3>
+            <div id="message-container">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // Logika Pengiriman Pesan
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('guest-name-input').value;
+            const status = document.getElementById('attendance-status').value;
+            const pesan = document.getElementById('guest-message').value;
+
+            const htmlPesan = `
+                <div style="background: #fff; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.05); animation: fadeIn 0.5s;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                        <strong style="color: #8b7355;">${nama}</strong>
+                        <span style="font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; background: ${status === 'Hadir' ? '#e6f4ea' : '#feeaee'}; color: ${status === 'Hadir' ? '#1e7e34' : '#d93025'};">
+                            ${status}
+                        </span>
+                    </div>
+                    <p style="font-size: 0.9rem; margin: 0; color: #555;">${pesan}</p>
+                </div>
+            `;
+
+            document.getElementById('message-container').insertAdjacentHTML('afterbegin', htmlPesan);
+            this.reset();
+            alert('Terima kasih atas ucapan dan doanya!');
+        });
+    </script>
+</section>
+    
+        
+
+    <footer>
+        <div class="container">
+            <h2 class="title-names" style="color: var(--light-gold);">Bagus & Vanny</h2>
+            <p style="margin-top: 20px; font-size: 0.8rem; letter-spacing: 2px; opacity: 0.7;">WASSALAMU’ALAIKUM WR. WB.</p>
+            <p style="margin-top: 40px; font-size: 0.7rem; opacity: 0.5;">© 2026 Bagus & Vanny Wedding</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    
+    <script>
+        // AOS Init
+        AOS.init({ duration: 1200, once: true });
+
+        // GLightbox
+        const lightbox = GLightbox({ selector: '.glightbox' });
+
+        // Logic Open Invitation
+        function startInvitation() {
+            document.getElementById('opening-gate').classList.add('hide-gate');
+            document.body.style.overflow = 'auto';
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(e => console.log("Audio play blocked by browser"));
+        }
+
+        // Countdown Timer Logic
+        const targetDate = new Date("June 13, 2026 08:00:00").getTime();
+
+        const countdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0"+d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0"+h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0"+m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0"+s : s;
+
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.querySelector(".countdown-wrapper").innerHTML = "HARI BAHAGIA TELAH TIBA!";
+            }
+        }, 1000);
+
+        // URL Guest Name
+        const to = new URLSearchParams(window.location.search).get('to');
+        if(to) document.getElementById('guest-name').innerText = to;
+
+        window.onload = () => {
+            window.scrollTo(0,0);
+            document.body.style.overflow = 'hidden';
+        }
+    </script>
+</body>
+</html>
